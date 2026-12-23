@@ -1,0 +1,32 @@
+<?xml version="1.1" ?>
+<settings>
+    <global>
+        <font>Arial</font>
+        <font_size>9</font_size>
+        <height>300</height>
+        <main_offset_x>24</main_offset_x>
+        <main_offset_y>10</main_offset_y>
+        <opacity>255</opacity>
+        <stroke>
+            <alpha>200</alpha>
+            <blue>84</blue>
+            <green>45</green>
+            <red>6</red>
+            <width>2</width>
+        </stroke>
+        <sub_offset_x>120</sub_offset_x>
+        <sub_offset_y>10</sub_offset_y>
+        <text_color>
+            <blue>255</blue>
+            <green>255</green>
+            <red>240</red>
+        </text_color>
+        <width>250</width>
+        <x>100</x>
+        <y>200</y>
+    </global>
+    <ghalta>
+        <x>1263</x>
+        <y>787</y>
+    </ghalta>
+</settings>
