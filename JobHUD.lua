@@ -173,9 +173,63 @@ local weapon_text = texts.new('Weapon: Unknown', {
     text = text_style.text,
 })
 
+local maru_text = texts.new('Maru: Unknown', {
+    pos = {
+        x = x + 10,
+        y = y + 65,
+    },
+    bg = text_style.bg,
+    flags = text_style.flags,
+    text = text_style.text,
+})
+
+local follow_text = texts.new('Follow: Unknown', {
+    pos = {
+        x = x + 10,
+        y = y + 80,
+    },
+    bg = text_style.bg,
+    flags = text_style.flags,
+    text = text_style.text,
+})
+
+local attack_text = texts.new('Attack: Unknown', {
+    pos = {
+        x = x + 10,
+        y = y + 95,
+    },
+    bg = text_style.bg,
+    flags = text_style.flags,
+    text = text_style.text,
+})
+
+local Interact_text = texts.new('Interact: Unknown', {
+    pos = {
+        x = x + 10,
+        y = y + 110,
+    },
+    bg = text_style.bg,
+    flags = text_style.flags,
+    text = text_style.text,
+})
+
+local mount_text = texts.new('Mount: Unknown', {
+    pos = {
+        x = x + 10,
+        y = y + 125,
+    },
+    bg = text_style.bg,
+    flags = text_style.flags,
+    text = text_style.text,
+})
+
 gear_text:show()
 weapon_text:show()
-
+maru_text:show()
+follow_text:show()
+attack_text:show()
+Interact_text:show()
+mount_text:show()
 -- ==========================================
 -- POSITION UPDATE
 -- ==========================================
@@ -347,6 +401,7 @@ windower.register_event('load', function()
         windower.send_command('lua r EquipViewer')
         windower.send_command('lua r gearinfo')
         windower.send_command('lua r gearswap')
+        windower.send_command('lua r mule')
     end, 2)
 
 end)
