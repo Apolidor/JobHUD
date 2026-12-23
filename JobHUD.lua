@@ -427,23 +427,43 @@ windower.register_event('addon command', function(command, ...)
 
         set_visibility(false)
 
-    elseif command == 'status' then
+elseif command == 'status' then
 
-        local gear = args[1] or 'Unknown'
-        local weapon = args[2] or 'Unknown'
+    local gear = args[1] or 'Unknown'
+    local weapon = args[2] or 'Unknown'
 
-        gear_text:text('Gear: \\cs(255,220,80)' .. gear .. '\\cr')
-        weapon_text:text('Weapon: \\cs(255,220,80)' .. weapon .. '\\cr')
+    gear_text:text('Gear: \\cs(255,220,80)' .. gear .. '\\cr')
+    weapon_text:text('Weapon: \\cs(255,220,80)' .. weapon .. '\\cr')
 
-        gear_text:show()
-        weapon_text:show()
+    gear_text:show()
+    weapon_text:show()
 
-    else
+elseif command == 'mule' then
 
-        windower.add_to_chat(207,
-            '[JobHUD] Commands: show / hide / status')
+    local maru = args[1] or 'Unknown'
+    local follow = args[2] or 'Unknown'
+    local attack = args[3] or 'Unknown'
+    local interact = args[4] or 'Unknown'
+    local mount = args[5] or 'Unknown'
 
-    end
+    maru_text:text('Maru: ' .. maru)
+    follow_text:text('Follow: ' .. follow)
+    attack_text:text('Attack: ' .. attack)
+    Interact_text:text('Interact: ' .. interact)
+    mount_text:text('Mount: ' .. mount)
+
+    maru_text:show()
+    follow_text:show()
+    attack_text:show()
+    Interact_text:show()
+    mount_text:show()
+
+else
+
+    windower.add_to_chat(207,
+        '[JobHUD] Commands: show / hide / status / mule')
+
+end
 
 end)
 
