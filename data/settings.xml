@@ -25,8 +25,28 @@
         <x>100</x>
         <y>200</y>
     </global>
+    <apolidor>
+        <x>1264</x>
+        <y>789</y>
+    </apolidor>
+    <chibily>
+        <x>1263</x>
+        <y>787</y>
+    </chibily>
     <ghalta>
         <x>1263</x>
         <y>787</y>
     </ghalta>
+    <hobbitkoenig>
+        <x>1263</x>
+        <y>787</y>
+    </hobbitkoenig>
+    <kryte>
+        <x>1263</x>
+        <y>787</y>
+    </kryte>
+    <thantios>
+        <x>1263</x>
+        <y>787</y>
+    </thantios>
 </settings>
