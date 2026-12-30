@@ -173,7 +173,7 @@ local weapon_text = texts.new('Weapon: Unknown', {
     text = text_style.text,
 })
 
-local maru_text = texts.new('Maru: Unknown', {
+local other_text = texts.new('Other: Unknown', {
     pos = {
         x = x + 10,
         y = y + 65,
@@ -183,17 +183,7 @@ local maru_text = texts.new('Maru: Unknown', {
     text = text_style.text,
 })
 
-local follow_text = texts.new('Follow: Unknown', {
-    pos = {
-        x = x + 10,
-        y = y + 80,
-    },
-    bg = text_style.bg,
-    flags = text_style.flags,
-    text = text_style.text,
-})
-
-local attack_text = texts.new('Attack: Unknown', {
+local maru_text = texts.new('Maru: Unknown', {
     pos = {
         x = x + 10,
         y = y + 95,
@@ -203,9 +193,19 @@ local attack_text = texts.new('Attack: Unknown', {
     text = text_style.text,
 })
 
-local Interact_text = texts.new('Interact: Unknown', {
+local follow_text = texts.new('Follow: Unknown', {
     pos = {
         x = x + 10,
+        y = y + 110,
+    },
+    bg = text_style.bg,
+    flags = text_style.flags,
+    text = text_style.text,
+})
+
+local attack_text = texts.new('Attack: Unknown', {
+    pos = {
+        x = x + 75,
         y = y + 110,
     },
     bg = text_style.bg,
@@ -223,8 +223,19 @@ local mount_text = texts.new('Mount: Unknown', {
     text = text_style.text,
 })
 
+local Interact_text = texts.new('NpcInt: Unknown', {
+    pos = {
+        x = x + 75,
+        y = y + 125,
+    },
+    bg = text_style.bg,
+    flags = text_style.flags,
+    text = text_style.text,
+})
+
 gear_text:show()
 weapon_text:show()
+other_text:show()
 maru_text:show()
 follow_text:show()
 attack_text:show()
@@ -250,9 +261,9 @@ local function update_positions()
         y + settings.sub_offset_y
     )
 
-        gear_text:pos(
-        x + 24,
-        y + 65
+    gear_text:pos(
+    x + 24,
+    y + 65
     )
 
     weapon_text:pos(
@@ -385,6 +396,16 @@ local function set_visibility(state)
     end
 end
 
+local function format_flag(value)
+    value = tostring(value or 'Unknown')
+
+    if value:lower() == 'on' then
+        return '\\cs(255,220,80)' .. value .. '\\cr'
+    end
+
+    return value
+end
+
 -- ==========================================
 -- EVENTS
 -- ==========================================
@@ -431,12 +452,15 @@ elseif command == 'status' then
 
     local gear = args[1] or 'Unknown'
     local weapon = args[2] or 'Unknown'
+    local other = args[3] or 'none'
 
     gear_text:text('Gear: \\cs(255,220,80)' .. gear .. '\\cr')
     weapon_text:text('Weapon: \\cs(255,220,80)' .. weapon .. '\\cr')
+    other_text:text('Other: \\cs(255,220,80)' .. other .. '\\cr')
 
     gear_text:show()
     weapon_text:show()
+    other_text:show()
 
 elseif command == 'mule' then
 
@@ -446,11 +470,11 @@ elseif command == 'mule' then
     local interact = args[4] or 'Unknown'
     local mount = args[5] or 'Unknown'
 
-    maru_text:text('Maru: ' .. maru)
-    follow_text:text('Follow: ' .. follow)
-    attack_text:text('Attack: ' .. attack)
-    Interact_text:text('Interact: ' .. interact)
-    mount_text:text('Mount: ' .. mount)
+    maru_text:text('Maru: ' .. format_flag(maru))
+    follow_text:text('Follow: ' .. format_flag(follow))
+    attack_text:text('Attack: ' .. format_flag(attack))
+    Interact_text:text('NpcInt: ' .. format_flag(interact))
+    mount_text:text('Mount: ' .. format_flag(mount))
 
     maru_text:show()
     follow_text:show()
@@ -475,6 +499,7 @@ windower.register_event('unload', function()
 
     main_text:destroy()
     sub_text:destroy()
+    other_text:destroy()
 
     bg_top:destroy()
     bg_mid:destroy()
